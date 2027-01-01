@@ -1,5 +1,7 @@
 # Frame-shift adversarial testing for sandbox platforms
 
+[![CI](https://github.com/aparnabn/frameshift-adversarial-testing/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aparnabn/frameshift-adversarial-testing/actions/workflows/ci.yml)
+
 A staged, evidence-logging test harness for services that run untrusted code in disposable sandboxes (VMs or containers behind a REST API). It packages a testing method, **frame-shift testing**, as runnable code: a read-only reconnaissance stage, a conformance stage, a docs-versus-behaviour stage, and an adversarial stage that is gated behind explicit approval and a non-production target.
 
 > **How this was built:** outcome-directed agentic engineering. Aparna Narayana wrote the specs, test harnesses, acceptance gates and verification loops; AI coding agents wrote much of the code; she reviewed, tested and decided what shipped.
