@@ -1,9 +1,8 @@
-[Uploading README.md…]()
 # Frame-shift adversarial testing for sandbox platforms
 
 A staged, evidence-logging test harness for services that run untrusted code in disposable sandboxes (VMs or containers behind a REST API). It packages a testing method, **frame-shift testing**, as runnable code: a read-only reconnaissance stage, a conformance stage, a docs-versus-behaviour stage, and an adversarial stage that is gated behind explicit approval and a non-production target.
 
-> **Built through vibe coding:** designed, directed and validated by Aparna Narayana; code generated with AI agents (Grok Bot / Grok Build cloud agents).
+> **How this was built:** outcome-directed agentic engineering. Aparna Narayana wrote the specs, test harnesses, acceptance gates and verification loops; AI coding agents wrote much of the code; she reviewed, tested and decided what shipped.
 
 > **Disclaimer:** this is a generic re-implementation of testing methods and harness patterns. It contains no proprietary data, no real endpoints, credentials, account identifiers or customer information, and it is not affiliated with any vendor. Point it only at systems you own or are explicitly authorised to test.
 
@@ -72,6 +71,10 @@ files that are committed and never written to logs, reports or evidence.
 - **Never executed:** forged credentials, unauthenticated internal control-plane calls and cross-tenant access appear only as DEFERRED rows needing explicit approval and a throwaway account.
 - **Evidence is local.** JSONL evidence goes to `evidence/`, results to `results/`; both are git-ignored.
 - Probes run inside guests you created and are bounded (timeouts, capped sizes, bounded process counts).
+
+## Engineering notes
+
+- [What broke and how I fixed it](WHAT_BROKE.md): real failures, root causes, fixes and the tests that keep them fixed.
 
 ## License
 

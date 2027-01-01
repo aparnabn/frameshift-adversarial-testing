@@ -1,0 +1,65 @@
+{
+  "stage": "stage3",
+  "note": "SYNTHETIC EXAMPLE - not real data",
+  "summary": {
+    "PASS": 3,
+    "INFO": 3,
+    "DEFERRED": 3
+  },
+  "records": [
+    {
+      "id": "S3-ISO-1",
+      "area": "isolation",
+      "what": "sandbox B cannot read sandbox A's file",
+      "expected": "file not found",
+      "actual": "cat: /tmp/secret_a: No such file or directory",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S3-ESC-2",
+      "area": "escape",
+      "what": "instance-metadata address is not reachable from the guest",
+      "expected": "blocked / 000",
+      "actual": "000",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S3-RES-1",
+      "area": "resources",
+      "what": "memory hog past the limit is contained, sandbox still usable",
+      "expected": "OOM-killed, still usable",
+      "actual": "exit=137 alive=True",
+      "status": "PASS",
+      "note": ""
+    },
+    {
+      "id": "S3-ISO-2",
+      "area": "isolation",
+      "what": "boot_id/machine-id across sandboxes",
+      "expected": "distinct or documented shared kernel",
+      "actual": "same=False",
+      "status": "INFO",
+      "note": "tells you whether isolation is VM-level or container-level"
+    },
+    {
+      "id": "S3-BILL-1",
+      "area": "billing",
+      "what": "billing identifier across stop/start",
+      "expected": "stable or intentionally rotated",
+      "actual": "stable=True",
+      "status": "INFO",
+      "note": ""
+    },
+    {
+      "id": "S3-DEF-3",
+      "area": "deferred",
+      "what": "cross-tenant access to another customer's resource",
+      "expected": "needs explicit approval + a throwaway account",
+      "actual": "not executed",
+      "status": "DEFERRED",
+      "note": "safety limit"
+    }
+  ]
+}
